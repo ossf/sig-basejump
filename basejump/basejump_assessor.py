@@ -93,6 +93,9 @@ def create_argument_parser() -> argparse.ArgumentParser:
   # Scan a single repository
   %(prog)s --repo google/jsonnet
 
+  # Scan repositories from a JSON or YAML file
+  %(prog)s --repos-file basejump/inputs/baseJump_final_package_list.yaml
+
   # Scan with full URL input
   %(prog)s --repo https://github.com/google/jsonnet
         """,
@@ -101,6 +104,11 @@ def create_argument_parser() -> argparse.ArgumentParser:
         "--repo",
         type=str,
         help="GitHub repository URL (e.g., https://github.com/owner/repo or owner/repo)",
+    )
+    parser.add_argument(
+        "--repos-file",
+        type=str,
+        help="Path to a JSON or YAML file containing repositories to scan",
     )
     return parser
 

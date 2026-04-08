@@ -21,7 +21,7 @@ import os
 from urllib.parse import urlparse
 from datetime import datetime, timedelta
 
-from basejump.utilities.github_auth import get_github_auth
+from basejump.assessor.github_data_fetch import get_github_auth
 
 
 class RepoRanker:
