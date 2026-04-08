@@ -108,9 +108,10 @@ def evaluate_encrypted_uri(
                 "original_url": original,
                 "final_url": http_probe["final_url"],
             }
-        # HTTP probe may fail (no listener) or not redirect; the configured URI
-        # is still HTTPS so the channel itself is encrypted.
-        if http_probe["reason_code"] in ("redirect_probe_failed", "resolved_to_http"):
+        # HTTPS-only endpoints can still comply when the HTTP variant is not served
+        # at all, but a reachable HTTP endpoint that stays on plain HTTP is not
+        # exclusively encrypted delivery.
+        if http_probe["reason_code"] == "redirect_probe_failed":
             return {
                 "secure": True,
                 "reason_code": "direct_https",
